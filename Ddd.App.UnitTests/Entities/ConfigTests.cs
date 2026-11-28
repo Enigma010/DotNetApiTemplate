@@ -53,7 +53,6 @@ namespace AppTests.Entities
         {
             Assert.NotNull(configCreatedEvent);
             Assert.Equal(string.Empty, configCreatedEvent.Name);
-            Assert.False(configCreatedEvent.Enabled);
         }
     }
 }

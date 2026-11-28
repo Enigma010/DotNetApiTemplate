@@ -7,6 +7,9 @@
     /// <typeparam name="IdType">The type of ID used to identify the entity</typeparam>
     public interface IDbEntity<IdType>
     {
+        /// <summary>
+        /// The ID of the entity
+        /// </summary>
         public IdType Id { get; }
     }
 }

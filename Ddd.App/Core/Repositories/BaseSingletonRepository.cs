@@ -7,7 +7,7 @@ using MongoDB.Driver;
 namespace Ddd.App.Core.Repositories
 {
     /// <summary>
-    /// Base repository interface
+    /// Base repository singleton interface
     /// </summary>
     /// <typeparam name="EntityType">The entity type</typeparam>
     /// <typeparam name="IdType">The ID type of that entity</typeparam>
@@ -23,6 +23,15 @@ namespace Ddd.App.Core.Repositories
         Task<EntityType> InsertAsync(EntityType entity);
         Task DeleteAsync(EntityType entity);
     }
+    /// <summary>
+    /// Repository methods for working with singleton entities.  A singleton entity is an entity that there is only one of in the system.  
+    /// For example, a configuration entity is a singleton entity because there is only one configuration 
+    /// in the system.
+    /// </summary>
+    /// <typeparam name="RepositoryType">The repository type</typeparam>
+    /// <typeparam name="EntityType">The entity type</typeparam>
+    /// <typeparam name="EntityDtoType">The entity DTO type</typeparam>
+    /// <typeparam name="IdType">The ID type</typeparam>
     public class BaseSingletonRepository<RepositoryType, EntityType, EntityDtoType, IdType>
         : IBaseSingletonRepository<EntityType, EntityDtoType, IdType>
         where EntityDtoType : EntityDto<IdType>

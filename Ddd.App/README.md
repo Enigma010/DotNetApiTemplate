@@ -1,4 +1,4 @@
-# App
+# Ddd.App
 Contains the core business logic of the application and objects that allow external components to interact with the core business logic. Placing application business logic at this level means that it can be invoked by any method: API, console application, batch job, unit test, etc.
 
 ## Guidelines

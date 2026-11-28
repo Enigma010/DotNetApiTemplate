@@ -17,3 +17,16 @@ The following describes guidelines for the architecture.
 The following describes guidelines for the architectore.
 
 * Code coverage should meet 70%+ of the lines of code.
+
+## Running Code Evaluation
+The following commands are available to run code evaluation including unit tests and lines of code. To run the evaluations run the following:
+
+```
+./lCodeEvaluation.sh
+```
+
+If you want to review previously run code evaluation run the following:
+
+```
+./lCodeEvaluationDisp.sh
+```

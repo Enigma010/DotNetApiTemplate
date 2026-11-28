@@ -10,12 +10,10 @@
         /// </summary>
         /// <param name="id">The ID of the configuration</param>
         /// <param name="name">The name of the configuration</param>
-        /// <param name="enabled">Whether the configuration is enabled or not</param>
-        public ConfigCreatedEvent(Guid id, string name, bool enabled)
+        public ConfigCreatedEvent(Guid id, string name)
         {
             Id = id;
             Name = name;
-            Enabled = enabled;
         }
         /// <summary>
         /// The ID of the config
@@ -29,13 +27,5 @@
             get;
             set;
         } = string.Empty;
-        /// <summary>
-        /// Whether the configuration is enabled or not
-        /// </summary>
-        public bool Enabled
-        {
-            get;
-            set;
-        } = false;
     }
 }

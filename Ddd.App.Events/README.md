@@ -1,4 +1,4 @@
-# App.Events
+# Ddd.App.Events
 Events emitted by the application.  Events are emitted through the event bus and can be subscribed to so that other parts of the application can react to events. Because events are emitted and subscribed to the event models are published as part of a nuget package.
 
 ## Guidelines

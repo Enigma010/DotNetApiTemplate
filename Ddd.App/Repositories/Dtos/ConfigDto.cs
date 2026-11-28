@@ -15,9 +15,5 @@ namespace Ddd.App.Repositories.Dtos
         /// The name of the configuration
         /// </summary>
         public string Name { get; internal set; } = string.Empty;
-        /// <summary>
-        /// Whether the configuration is active or not
-        /// </summary>
-        public bool Enabled { get; internal set; } = false;
     }
 }

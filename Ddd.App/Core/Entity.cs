@@ -1,6 +1,4 @@
-﻿using System.Diagnostics.CodeAnalysis;
-
-namespace Ddd.App.Core
+﻿namespace Ddd.App.Core
 {
     /// <summary>
     /// Base entity that all entities derive from, unifies the definition that all

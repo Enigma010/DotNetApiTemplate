@@ -24,7 +24,7 @@ namespace Ddd.App.Entities
         /// </summary>
         public Config() : base(Guid.NewGuid)
         {
-            AddEvent(new ConfigCreatedEvent(_dto.Id, _dto.Name, _dto.Enabled));
+            AddEvent(new ConfigCreatedEvent(_dto.Id, _dto.Name));
         }
         /// <summary>
         /// Createa a new configuration
@@ -32,8 +32,7 @@ namespace Ddd.App.Entities
         public Config(string name, bool enabled = false) : base(Guid.NewGuid)
         {
             _dto.Name = name;
-            _dto.Enabled = enabled;
-            AddEvent(new ConfigCreatedEvent(_dto.Id, _dto.Name, _dto.Enabled));
+            AddEvent(new ConfigCreatedEvent(_dto.Id, _dto.Name));
         }
         /// <summary>
         /// The name of the configuration

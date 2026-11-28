@@ -48,5 +48,21 @@ namespace Ddd.App.UnitTests.Entities
             // Assert
             Assert.Null(result);
         }
+        [Theory]
+        [InlineData("")]
+        [InlineData(null)]
+        public void SubstituteVariableWithEmptyTemplate(string? template)
+        {
+            // Arrange
+            var variables = new List<Variable>()
+            {
+                new Variable() { Name = "Var1", Value = "Value1" },
+                new Variable() { Name = "Var2", Value = "Value2" }
+            };
+            // Act
+            var result = variables.Substitute(template);
+            // Assert
+            Assert.Equal(template, result);
+        }
     }
 }

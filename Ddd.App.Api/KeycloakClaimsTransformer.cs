@@ -1,12 +1,19 @@
 ﻿using System.Security.Claims;
 using System.Text.Json;
 
+/// <summary>
+/// Transforms Keycloak claims to identity provider claims
+/// </summary>
 public static class KeycloakClaimsTransformer
 {
     private const string RealmAccessClaim = "realm_access";
     private const string ResourceAccessClaim = "resource_access";
     private const string RolesClaim = "roles";
-
+    /// <summary>
+    /// Transforms Keycloak claims to identity provider claims
+    /// </summary>
+    /// <param name="principal">The claims to transform</param>
+    /// <returns>The transformed claims</returns>
     public static ClaimsPrincipal Transform(ClaimsPrincipal principal)
     {
         var identity = principal.Identity as ClaimsIdentity;
@@ -42,7 +49,11 @@ public static class KeycloakClaimsTransformer
 
         return principal;
     }
-
+    /// <summary>
+    /// Helper method to map roles to identity roles
+    /// </summary>
+    /// <param name="identity">The identity</param>
+    /// <param name="json">The json to map roles for</param>
     private static void MapRoles(ClaimsIdentity identity, string json)
     {
         using var doc = JsonDocument.Parse(json);

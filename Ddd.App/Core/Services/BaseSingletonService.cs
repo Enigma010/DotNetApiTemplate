@@ -4,7 +4,6 @@ using Ddd.App.Core.Repositories;
 using Ddd.App.UnitOfWork;
 using DotNetApiLogging;
 using Microsoft.Extensions.Logging;
-using System.Diagnostics.CodeAnalysis;
 
 namespace DotNetApiAppCore.Services
 {

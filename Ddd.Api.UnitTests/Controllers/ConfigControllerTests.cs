@@ -109,7 +109,6 @@ namespace Ddd.App.Api.UnitTests.Controllers
             var noContentResult = result as NoContentResult;
             Assert.NotNull(noContentResult);
         }
-        //DbSingletonEntityNotFoundException
         [Fact]
         public async Task DeleteAsync_NotFoundResult()
         {
