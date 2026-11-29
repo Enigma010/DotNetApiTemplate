@@ -39,11 +39,14 @@ Next you'll need to create/modify the `Api\.env` file.  This file is a Docker [.
 | **GITHUBCFG_USERNAME** | The GitHub username for nuget package retrieval |
 | **GITHUBCFG_PAT** | The GitHub PAT (personal access token) for nuget package retrieval |
 | **GITHUBCFG_NAMESPACE** | The GitHub namespace for nuget package retrieval | For personal GitHub accounts the same as the **GITHUBCFG_USERNAME** |
+| **AUTH_CLIENT_SECRET** | The OIDC client secret |
+| **KEYCLOAK_ADMIN_USERNAME** | The value to use for the keycloak admin username |
+| **KEYCLOAK_ADMIN_PASSWORD** | The value to use for the keycloak admin password |
 
 There are setups for both the [EventBus](./EventBus/README.md#setup) and the [MongoDB](./Db/README.md#setup), review both of these and complete any necessary steps.
 
-# App.Events Setup
-Open up the **App.Events.csproj** find the **AssemblyName** and change the`Domain.Subdomain` to be the domain and sub-domain for that the project.  After that go to the **main.yml** find the lines:
+# Ddd.App.Events Setup
+Open up the **Ddd.App.Events.csproj** find the **AssemblyName** and change the`Domain.Subdomain` to be the domain and sub-domain for that the project.  After that go to the **main.yml** find the lines:
 
 ```
 #      run: dotnet nuget push "App.Events\bin\Release\Domain.Subdomain.App.Events.1.0.0.nupkg" --api-key $GITHUBCFG_PAT --source "github" --skip-duplicate
@@ -51,11 +54,24 @@ Open up the **App.Events.csproj** find the **AssemblyName** and change the`Domai
 
 Remove the **#** comment character and change the value `Domain.Subdomain` to be the domain and sub-domain of the project.  Also open up the nuget [README.md](./Docs/App.Events/nuget/README.md) and adjust the `Domain.Subdomain` in the file and add any necessary information to it.
 
-# Api.Client
-Open up the **Api.Client.csproj** find the **AssemblyName** and change the`Domain.Subdomain` to be the domain and sub-domain for that the project.  After that go to the **main.yml** find the lines:
+# Ddd.App.Api.Client
+Open up the **Ddd.App.Api.Client.csproj** find the **AssemblyName** and change the`Domain.Subdomain` to be the domain and sub-domain for that the project.  After that go to the **main.yml** find the lines:
 
 ```
 #      run: dotnet nuget push "App.Events\bin\Release\Domain.Subdomain.App.Events.1.0.0.nupkg" --api-key $GITHUBCFG_PAT --source "github" --skip-duplicate
 ```
 
 Remove the **#** comment character and change the value `Domain.Subdomain` to be the domain and sub-domain of the project.  Also open up the nuget [README.md](./Docs/App.Events/nuget/README.md) and adjust the `Domain.Subdomain` in the file and add any necessary information to it.
+
+# Setup
+In powershell run the following script:
+
+```
+./lSetup.ps1
+```
+
+This script will finish any of the automated setup steps. These are required to run before the docker conatiners can be prepared and will function.
+
+# Authentication
+Follow the [Setup](../../../Auth/README.md) guide to finish the setup steps for keycloak.
+

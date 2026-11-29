@@ -4,7 +4,7 @@ Code is evaluated by both using Unit Tests and Test Coverage. Unit tests are one
 ## Unit Test Guidelines
 The following describes guidelines for the architecture.
 
-* Unit tests should be able to run and succeed with only the source code.  They should not rely on other infrastructure.
+* Unit tests should be able to run and succeed with only the source code. They should not rely on other infrastructure.
 * Infrastructure can be simulated through the use of interfaces and mocking techniques.
 * Unit tests need to be run to be effective.
 * Unit tests must always succeed unless there is problem with the application.
@@ -17,3 +17,16 @@ The following describes guidelines for the architecture.
 The following describes guidelines for the architectore.
 
 * Code coverage should meet 70%+ of the lines of code.
+
+## Running Code Evaluation
+The following commands are available to run code evaluation including unit tests and lines of code. To run the evaluations run the following:
+
+```
+./lCodeEvaluation.sh
+```
+
+If you want to review previously run code evaluation run the following:
+
+```
+./lCodeEvaluationDisp.sh
+```
