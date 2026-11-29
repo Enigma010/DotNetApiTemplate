@@ -84,17 +84,6 @@ namespace Ddd.App.Core.Services
         /// <summary>
         /// Substitutes variable values in a template string with the corresponding environment variable values.
         /// </summary>
-        /// <param name="template">The template</param>
-        /// <param name="configuration">The configuration</param>
-        /// <returns>The string with variable values substituted</returns>
-        public static string? SubstituteVariableValues(string? template, IConfiguration configuration)
-        {
-            List<Variable> variables = GetVariables(configuration);
-            return variables.Substitute(template);
-        }
-        /// <summary>
-        /// Substitutes variable values in a template string with the corresponding environment variable values.
-        /// </summary>
         /// <param name="template">The template string with variable placeholders</param>
         /// <returns>The string with variable values substituted</returns>
         public string? SubstituteVariableValues(string? template)

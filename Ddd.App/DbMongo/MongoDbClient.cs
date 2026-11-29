@@ -207,7 +207,7 @@ namespace Ddd.App.DbMongo
         /// Begins a unit of work
         /// </summary>
         /// <returns></returns>
-        public async Task Begin()
+        public async Task BeginAsync()
         {
             if (_session == null)
             {
@@ -221,7 +221,7 @@ namespace Ddd.App.DbMongo
         /// </summary>
         /// <returns></returns>
         /// <exception cref="InvalidOperationException">Thrown if begin unit of work wasn't called</exception>
-        public async Task Commit()
+        public async Task CommitAsymc()
         {
             if (_session == null)
             {
@@ -238,7 +238,7 @@ namespace Ddd.App.DbMongo
         /// </summary>
         /// <returns></returns>
         /// <exception cref="NotImplementedException"></exception>
-        public async Task Rollback()
+        public async Task RollbackAsync()
         {
             if (_session == null)
             {

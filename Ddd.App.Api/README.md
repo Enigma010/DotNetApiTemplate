@@ -15,7 +15,6 @@ The following describes guidelines for the architecture.
 * All REST API nouns should use the their base end point to have a paged list of those entities example `/configs`.  This end point should allow optionally one to many search terms to be applied to search through the list of entities returned.
 * All REST API root level nouns should then use their internal identifier for the next part of the path, example `/configs/{id}`.  At this level you should have a **GET** verb that retrieves the whole entity and a **DELETE** verb to delete the entity (if deletes can be are allowed).
 * Past the internal identifier you will see resources, in the form of nouns, for that entity that correspond to commands in the CQRS resources.  Example: **POST** `/configs/{id}/name` will run the `ConfigService.RenameAsync` command
-* 
 
 Examples
 | API Verb | API Endpoint | CQRS Entity | CQRS Command | Description |

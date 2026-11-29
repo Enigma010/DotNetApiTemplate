@@ -62,7 +62,7 @@ namespace Ddd.App.UnitOfWork
                 {
                     try
                     {
-                        BeginAll(true); // Begin inside the ambient TransactionScope so resource enlistment can occur
+                        BeginAll(true); // BeginAsync inside the ambient TransactionScope so resource enlistment can occur
                         _logger.LogInformation("Running action");
                         action();
                         _logger.LogInformation("Ran action");
@@ -238,8 +238,8 @@ namespace Ddd.App.UnitOfWork
         }
 
         /// <summary>
-        /// Calls Begin() on all registered unit of work implementations.
-        /// Begin is intentionally executed while a TransactionScope is active so
+        /// Calls BeginAsync() on all registered unit of work implementations.
+        /// BeginAsync is intentionally executed while a TransactionScope is active so
         /// implementations can enlist in the ambient transaction.
         /// </summary>
         private void BeginAll(bool useScopedTransactions)
@@ -247,7 +247,7 @@ namespace Ddd.App.UnitOfWork
             foreach (var unitOfWork in _unitOfWorks.Where(unitOfWork => unitOfWork.UseScopedTransactions == useScopedTransactions))
             {
                 _logger.LogInformation("Beginning unit of work {UnitOfWorkType}", unitOfWork.GetType().Name);
-                unitOfWork.Begin();
+                unitOfWork.BeginAsync();
                 _logger.LogInformation("Began unit of work {UnitOfWorkType}", unitOfWork.GetType().Name);
             }
         }
@@ -262,7 +262,7 @@ namespace Ddd.App.UnitOfWork
             foreach (var unitOfWork in _unitOfWorks.Where(unitOfWork => unitOfWork.UseScopedTransactions == useScopedTransactions))
             {
                 _logger.LogInformation("Committing {UnitOfWorkType}", unitOfWork.GetType().Name);
-                await unitOfWork.Commit();
+                await unitOfWork.CommitAsymc();
                 _logger.LogInformation("Committed {UnitOfWorkType}", unitOfWork.GetType().Name);
             }
         }
@@ -281,7 +281,7 @@ namespace Ddd.App.UnitOfWork
                 try
                 {
                     _logger.LogInformation("Rolling back {UnitOfWorkType}", unitOfWork.GetType().Name);
-                    await unitOfWork.Rollback();
+                    await unitOfWork.RollbackAsync();
                     _logger.LogInformation("Rolled back {UnitOfWorkType}", unitOfWork.GetType().Name);
                 }
                 catch (Exception ex)

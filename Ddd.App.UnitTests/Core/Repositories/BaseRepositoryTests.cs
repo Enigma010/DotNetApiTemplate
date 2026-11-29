@@ -25,13 +25,13 @@ namespace Ddd.App.UnitTests.Core.Repositories
         public async Task InsertAsync()
         {
             TestEntity entity = new TestEntity();
-            await _repository.Begin();
+            await _repository.BeginAsync();
             TestEntity changeEntity = await _repository.InsertAsync(entity);
-            await _repository.Commit();
+            await _repository.CommitAsymc();
             Assert.Equal(entity, changeEntity);
             Assert.Empty(changeEntity.GetEvents());
-            _client.Verify(x => x.Begin(), Times.Once);
-            _client.Verify(x => x.Commit(), Times.Once);
+            _client.Verify(x => x.BeginAsync(), Times.Once);
+            _client.Verify(x => x.CommitAsymc(), Times.Once);
         }
         [Fact]
         public async Task UpdateAsync()
@@ -102,18 +102,18 @@ namespace Ddd.App.UnitTests.Core.Repositories
                 .ThrowsAsync(new InvalidOperationException());
             try
             {
-                await _repository.Begin();
+                await _repository.BeginAsync();
                 await _repository.InsertAsync(entity);
-                await _repository.Commit();
+                await _repository.CommitAsymc();
             }
             catch(Exception ex)
             {
-                await _repository.Rollback();
+                await _repository.RollbackAsync();
                 Assert.IsType<InvalidOperationException>(ex);
             };
-            _client.Verify(x => x.Begin(), Times.Once);
-            _client.Verify(x => x.Commit(), Times.Never);
-            _client.Verify(x => x.Rollback(), Times.Once);
+            _client.Verify(x => x.BeginAsync(), Times.Once);
+            _client.Verify(x => x.CommitAsymc(), Times.Never);
+            _client.Verify(x => x.RollbackAsync(), Times.Once);
         }
     }
 }

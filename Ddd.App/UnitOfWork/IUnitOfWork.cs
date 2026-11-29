@@ -2,9 +2,9 @@
 {
     public interface IUnitOfWork
     {
-        public Task Begin();
-        public Task Commit();
-        public Task Rollback();
+        public Task BeginAsync();
+        public Task CommitAsymc();
+        public Task RollbackAsync();
         public bool UseScopedTransactions { get; }
     }
 }

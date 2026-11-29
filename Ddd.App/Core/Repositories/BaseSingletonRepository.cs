@@ -131,26 +131,26 @@ namespace Ddd.App.Core.Repositories
         /// Begins a unit of work
         /// </summary>
         /// <returns></returns>
-        public async Task Begin()
+        public async Task BeginAsync()
         {
-            await _client.Begin();
+            await _client.BeginAsync();
         }
 
         /// <summary>
         /// Commits a unit of work
         /// </summary>
         /// <returns></returns>
-        public async Task Commit()
+        public async Task CommitAsymc()
         {
-            await _client.Commit();
+            await _client.CommitAsymc();
         }
         /// <summary>
         /// Rollbacks a unit of work
         /// </summary>
         /// <returns></returns>
-        public async Task Rollback()
+        public async Task RollbackAsync()
         {
-            await _client.Rollback();
+            await _client.RollbackAsync();
         }
 
         /// <summary>
