@@ -13,7 +13,11 @@
       {
          "name": "format-code",
          "command": "dotnet",
-         "args": [ "format", ".\\Solutions\\Ddd.App\\Ddd.App.sln " ]
+         "args": [ "format", "./Solutions/Ddd.App/Ddd.App.sln" ],
+         "windows": {
+            "command": "dotnet",
+            "args": ["format", "./Solutions/Ddd.App/Ddd.App.sln"]
+         }
       }
    ]
 }
