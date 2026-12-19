@@ -4,12 +4,15 @@ using Ddd.App.Entities;
 using Ddd.App.Presentation.Entities;
 using Ddd.App.Presentation.Services;
 using Ddd.App.Web.Components;
+
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
+
+using MudBlazor.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,7 +30,7 @@ builder.Configuration.AddJsonFile("appsettings.Development.json", optional: true
 builder.AddAppDependencies();
 
 var webAuthentication = builder.Configuration.GetSection(WebAuthentication.SectionName)
-    .Get<WebAuthentication>() ?? throw new InvalidOperationException(); 
+    .Get<WebAuthentication>() ?? throw new InvalidOperationException();
 var variables = AppService.GetVariables(builder.Configuration);
 var authority = variables.Substitute(webAuthentication.Authority);
 
@@ -80,7 +83,7 @@ builder.Services
         options.Scope.Add("openid");
         options.Scope.Add("profile");
         options.Scope.Add("email");
-        
+
         // Optional: map name/role claims
         options.TokenValidationParameters.NameClaimType = "preferred_username";
         options.TokenValidationParameters.RoleClaimType = "groups";
@@ -111,6 +114,7 @@ if (string.IsNullOrEmpty(dataProtection.Directory))
     builder.Services.AddDataProtection()
     .PersistKeysToFileSystem(new DirectoryInfo(dataProtection.Directory));
 }
+builder.Services.AddMudServices();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

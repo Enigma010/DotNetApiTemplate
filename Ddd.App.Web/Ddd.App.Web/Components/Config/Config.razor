@@ -1,6 +1,5 @@
 ﻿@page "/Config"
 
-@using Ddd.App.Commands
 @using Ddd.App.Commands.Config
 @using Microsoft.AspNetCore.Authorization
 @inject Ddd.App.Services.IConfigService Service
@@ -9,47 +8,41 @@
 
 @attribute [Authorize]
 
-<h3>Configuration</h3>
-<div class="form">
-    @if (config != null)
+@if (config != null)
+{
+    @if (configRenameCmd == null)
     {
-        <div class="container">
-            @if (configRenameCmd == null)
-            {
-                <div class="row">
-                    <div class="col-10">
-                        <label for="name" class="form-label">Name</label>
-                        <input type="text" id="name" class="form-control" placeholder="Name" aria-label="Name" value="@config.Name" readonly />
-                    </div>
-                    <div class="col-2 d-flex justify-content-end align-items-end">
-                        <button class="btn btn-outline-secondary" @onclick="EditAsync">Edit</button>
-                    </div>
-                </div>
-            }
-            else
-            {
-                <EditForm EditContext="configRenameCmdContext" OnValidSubmit="RenameAsync" FormName="ConfigRenameCmd">
-                    <div class="row">
-                        <div class="col-10">
-                            <label for="name" class="form-label">Name</label>
-                            <input type="text" id="name" class="form-control" placeholder="Name" aria-label="Name" @bind="configRenameCmd.NewName" />
-                        </div>
-                        <div class="col-2 d-flex justify-content-end align-items-end">
-                            <button class="btn btn-secondary ms-2" type="submit">Rename</button>
-                            <button class="btn btn-outline-secondary ms-2" @onclick="CancleAsync">Cancel</button>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div>
-                            <DataAnnotationsValidator />
-                            <ValidationMessage For="() => configRenameCmd!.NewName" />
-                        </div>
-                    </div>
-                </EditForm>
-            }
-        </div>
+        <MudGrid Spacing="3" Class="m-4">
+            <MudItem xs="20" sm="10">
+                <MudTextField Value="@config.Name" Label="Name" Variant="Variant.Text" ReadOnly="true"></MudTextField>
+            </MudItem>
+            <MudItem xs="4" sm="2">
+                <MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Primary" OnClick="@((e) => EditAsync())" />
+            </MudItem>
+        </MudGrid>
     }
-</div>
+    else
+    {
+        <EditForm EditContext="configRenameCmdContext" OnValidSubmit="RenameAsync" FormName="ConfigRenameCmd">
+            <MudGrid Spacing="3" Class="m-4">
+                <MudItem xs="22" sm="10">
+                    <MudTextField @bind-Value="configRenameCmd.NewName" Label="Name" Variant="Variant.Text"></MudTextField>
+                </MudItem>
+                <MudItem xs="1" sm="1">
+                    <MudIconButton Icon="@Icons.Material.Filled.Save" Color="Color.Primary" ButtonType="ButtonType.Submit"/>
+                </MudItem>
+                <MudItem xs="1" sm="1">
+                    <MudIconButton Icon="@Icons.Material.Filled.Cancel" Color="Color.Secondary" OnClick="() => CancleAsync()" />
+                </MudItem>
+                <MudFlexBreak />
+                <MudItem xs="24" sm="12">
+                    <DataAnnotationsValidator />
+                    <ValidationMessage For="() => configRenameCmd!.NewName" />
+                </MudItem>
+            </MudGrid>
+        </EditForm>   
+    }
+}
 @code {
     private Ddd.App.Entities.Config? config { get; set; }
     [SupplyParameterFromForm]
