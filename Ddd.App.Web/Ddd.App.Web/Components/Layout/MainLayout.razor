@@ -24,7 +24,7 @@
         <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())" />
         <AuthorizeView>
             <Authorized>
-                <MudContainer Class="d-flex justify-end align-center gap-2" Elevation="0">
+                <MudContainer Class="d-flex justify-end align-center gap-2">
                     <MudIcon Icon="@Icons.Material.Filled.Person" />
                     <MudPaper Elevation="0" Style="background-color: transparent; color: white;">@identity?.Name</MudPaper>
                     <form method="post" action="/Account/Logout">
@@ -34,7 +34,7 @@
                 </MudContainer>
             </Authorized>
             <NotAuthorized>
-                <MudContainer Class="d-flex justify-end align-center gap-2" Elevation="0">
+                <MudContainer Class="d-flex justify-end align-center gap-2">
                     <form method="post" action="/Account/Login">
                         <AntiforgeryToken />
                         <MudIconButton Icon="@Icons.Material.Filled.Login" ButtonType="ButtonType.Submit" Color="Color.Inherit" Edge="Edge.End" />
@@ -57,6 +57,12 @@
     protected bool _drawerOpen = true;
     protected async override Task OnInitializedAsync()
     {
+        GetAuthenticationStateAsync.AuthenticationStateChanged += async (task) =>
+        {
+            var authenticationState = await task;
+            identity = authenticationState.User.Identity;
+            StateHasChanged();
+        };
         var authenticationState = await GetAuthenticationStateAsync.GetAuthenticationStateAsync();
         identity = authenticationState.User.Identity;
     }
