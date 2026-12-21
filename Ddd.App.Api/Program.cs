@@ -1,11 +1,14 @@
+using System.Diagnostics.CodeAnalysis;
+
 using Ddd.App.Core.Services;
 using Ddd.App.Di;
 using Ddd.App.Entities;
 using Ddd.App.Presentation.Entities;
+
 using DotNetApiLogging.Di;
+
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.OpenApi;
-using System.Diagnostics.CodeAnalysis;
 
 var builder = WebApplication.CreateBuilder(args);
 
