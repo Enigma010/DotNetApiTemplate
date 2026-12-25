@@ -1,6 +1,8 @@
+using Ddd.App.Core;
 using Ddd.App.Core.Services;
 using Ddd.App.Di;
 using Ddd.App.Entities;
+using Ddd.App.Presentation;
 using Ddd.App.Presentation.Entities;
 using Ddd.App.Presentation.Services;
 using Ddd.App.Web.Components;
@@ -74,7 +76,6 @@ builder.Services
 
         options.SignedOutCallbackPath = "/signout-callback-oidc";
 
-        options.MapInboundClaims = false;
         options.TokenValidationParameters.NameClaimType = JwtRegisteredClaimNames.Name;
         options.TokenValidationParameters.RoleClaimType = "roles";
 
@@ -83,6 +84,7 @@ builder.Services
         options.Scope.Add("openid");
         options.Scope.Add("profile");
         options.Scope.Add("email");
+        options.Scope.Add("roles");
 
         // Optional: map name/role claims
         options.TokenValidationParameters.NameClaimType = "preferred_username";
@@ -93,6 +95,7 @@ builder.Services
         {
             OnTokenValidated = context =>
             {
+                context.Principal = KeycloakClaimsTransformer.Transform(context.Principal!);
                 return Task.CompletedTask;
             },
             OnAuthenticationFailed = context =>
@@ -115,6 +118,7 @@ if (string.IsNullOrEmpty(dataProtection.Directory))
     .PersistKeysToFileSystem(new DirectoryInfo(dataProtection.Directory));
 }
 builder.Services.AddMudServices();
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

@@ -1,13 +1,18 @@
-﻿using Ddd.App.Db;
-using DotNetApiEventBus;
-using DotNetApiLogging;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using MongoDB.Driver;
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
 using System.Net.Security;
 using System.Security.Cryptography.X509Certificates;
+
+using Ddd.App.Db;
+
+using DotNetApiEventBus;
+
+using DotNetApiLogging;
+
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+
+using MongoDB.Driver;
 
 namespace Ddd.App.DbMongo
 {
@@ -265,7 +270,7 @@ namespace Ddd.App.DbMongo
         /// </summary>
         /// <typeparam name="EntityType"></typeparam>
         /// <returns></returns>
-        private IMongoCollection<EntityType> GetCollection<EntityType>()
+        protected IMongoCollection<EntityType> GetCollection<EntityType>()
         {
             return _client.GetDatabase(GetDatabaseName()).GetCollection<EntityType>(typeof(EntityType).Name);
         }

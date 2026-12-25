@@ -43,7 +43,7 @@ namespace Api.Controllers
                 Config config = await _service.CreateAsync(cmd);
                 return Ok(config);
             }
-            catch (DbEntityMultipleSingletonsException<Config>)
+            catch (DbMultipleEntitiesException<Config>)
             {
                 return Conflict();
             }

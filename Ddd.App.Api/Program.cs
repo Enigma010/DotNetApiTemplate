@@ -1,8 +1,10 @@
 using System.Diagnostics.CodeAnalysis;
 
+using Ddd.App.Core;
 using Ddd.App.Core.Services;
 using Ddd.App.Di;
 using Ddd.App.Entities;
+using Ddd.App.Presentation;
 using Ddd.App.Presentation.Entities;
 
 using DotNetApiLogging.Di;
@@ -97,7 +99,7 @@ builder.Services.AddCors(options =>
     .AllowCredentials()
     .SetPreflightMaxAge(TimeSpan.FromMinutes(10)));
 });
-
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 builder.Services.AddAuthorization();
 
 var app = builder.Build();

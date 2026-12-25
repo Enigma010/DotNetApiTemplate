@@ -1,11 +1,14 @@
-﻿using Ddd.App.Db;
+﻿using System.Linq.Expressions;
+
+using Ddd.App.Db;
 using Ddd.App.Entities;
 using Ddd.App.Events;
 using Ddd.App.Repositories;
 using Ddd.App.Repositories.Dtos;
+
 using Microsoft.Extensions.Logging;
+
 using Moq;
-using System.Linq.Expressions;
 
 namespace AppTests.Repositories
 {
@@ -13,7 +16,7 @@ namespace AppTests.Repositories
     {
         private readonly Mock<ILogger<IConfigRepository>> _logger;
         private readonly Mock<IDbClient> _client;
-        private ConfigRepository _repository;
+        private readonly ConfigRepository _repository;
         public ConfigRepositoryTests()
         {
             _logger = new Mock<ILogger<IConfigRepository>>();
@@ -33,7 +36,7 @@ namespace AppTests.Repositories
         {
             Config config = new Config();
             SetupGetAsync(config);
-            await Assert.ThrowsAsync<DbEntityMultipleSingletonsException<Config>>(() => _repository.InsertAsync(config));
+            await Assert.ThrowsAsync<DbMultipleEntitiesException<Config>>(() => _repository.InsertAsync(config));
         }
         [Fact]
         public async Task GetAsync()

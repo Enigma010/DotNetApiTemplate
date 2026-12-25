@@ -1,4 +1,4 @@
-﻿namespace Ddd.App.Events
+﻿namespace Ddd.App.Events.Config
 {
     /// <summary>
     /// Config created event

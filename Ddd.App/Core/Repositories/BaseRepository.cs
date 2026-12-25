@@ -1,8 +1,11 @@
-﻿using Ddd.App.Db;
+﻿using System.Linq.Expressions;
+
+using Ddd.App.Db;
 using Ddd.App.UnitOfWork;
+
 using DotNetApiLogging;
+
 using Microsoft.Extensions.Logging;
-using System.Linq.Expressions;
 
 namespace Ddd.App.Core.Repositories
 {
@@ -41,19 +44,19 @@ namespace Ddd.App.Core.Repositories
         where IdType : IComparable
     {
         protected readonly ILogger<RepositoryType> _logger;
-        protected readonly IDbClient _client;
+        protected readonly IDbClient _dbClient;
 
         public bool UseScopedTransactions => false;
 
         /// <summary>
         /// Creates a new base repository
         /// </summary>
-        /// <param name="client">The database client</param>
+        /// <param name="dbClient">The database dbClient</param>
         /// <param name="logger">The logger</param>
-        public BaseRepository(IDbClient client,
+        public BaseRepository(IDbClient dbClient,
             ILogger<RepositoryType> logger)
         {
-            _client = client;
+            _dbClient = dbClient;
             _logger = logger;
         }
         /// <summary>
@@ -65,7 +68,7 @@ namespace Ddd.App.Core.Repositories
         {
             _logger.LogInformationCaller("InsertAsync {@entity}", args: [entity]);
             _logger.LogInformation("Inserting {Id}", entity.Id);
-            await _client.InsertAsync<EntityDtoType, IdType>(entity.GetDto());
+            await _dbClient.InsertAsync<EntityDtoType, IdType>(entity.GetDto());
             _logger.LogInformation("Inserted {Id}", entity.Id);
             return entity;
         }
@@ -79,7 +82,7 @@ namespace Ddd.App.Core.Repositories
         {
             _logger.LogInformationCaller("UpdateAsync {@entity}", args: [entity]);
             _logger.LogInformation("Updating {Id}", entity.Id);
-            await _client.UpdateAsync<EntityDtoType, IdType>(entity.GetDto());
+            await _dbClient.UpdateAsync<EntityDtoType, IdType>(entity.GetDto());
             _logger.LogInformation("Updated {Id}", entity.Id);
             return entity;
         }
@@ -96,7 +99,7 @@ namespace Ddd.App.Core.Repositories
             entity.Deleted();
             _logger.LogInformation("Marked entity {Id} as deleted", entity.Id);
             _logger.LogInformation("Deleting {Id}", entity.Id);
-            await _client.DeleteAsync<EntityDtoType, IdType>(entity.GetDto());
+            await _dbClient.DeleteAsync<EntityDtoType, IdType>(entity.GetDto());
             _logger.LogInformation("Deleted {Id}", entity.Id);
         }
 
@@ -109,7 +112,7 @@ namespace Ddd.App.Core.Repositories
         {
             _logger.LogInformationCaller("GetAsync {@id}", args: [id]);
             _logger.LogInformation("Getting {Id}", id);
-            EntityDtoType entityDto = await _client.GetAsync<EntityDtoType, IdType>(id);
+            EntityDtoType entityDto = await _dbClient.GetAsync<EntityDtoType, IdType>(id);
             EntityType entity = (EntityType?)Activator.CreateInstance(typeof(EntityType), entityDto) ?? throw new NullReferenceException();
             _logger.LogInformation("Got {Id}", id);
             ClearEvents(new List<EntityType> { entity });
@@ -126,7 +129,7 @@ namespace Ddd.App.Core.Repositories
         {
             _logger.LogInformationCaller("GetAsync expression: {@expression}, paging: {@paging}", args: [expression, paging]);
             _logger.LogInformation("Getting by expression");
-            IEnumerable<EntityDtoType> entityDtos = await _client.GetAsync<EntityDtoType, IdType>(expression, paging);
+            IEnumerable<EntityDtoType> entityDtos = await _dbClient.GetAsync<EntityDtoType, IdType>(expression, paging);
             _logger.LogInformation("Got by expression");
             IEnumerable<EntityType> entites = entityDtos.Select(GetEntity);
             ClearEvents(entites);
@@ -141,7 +144,7 @@ namespace Ddd.App.Core.Repositories
         {
             _logger.LogInformationCaller("GetAsync paging: {@paging}", args: [paging]);
             _logger.LogInformation("Getting all");
-            IEnumerable<EntityDtoType> entityDtos = await _client.GetAsync<EntityDtoType, IdType>(paging);
+            IEnumerable<EntityDtoType> entityDtos = await _dbClient.GetAsync<EntityDtoType, IdType>(paging);
             _logger.LogInformation("Got all");
             IEnumerable<EntityType> entities = entityDtos.Select(GetEntity);
             ClearEvents(entities);
@@ -154,7 +157,7 @@ namespace Ddd.App.Core.Repositories
         /// <returns></returns>
         public async Task BeginAsync()
         {
-            await _client.BeginAsync();
+            await _dbClient.BeginAsync();
         }
 
         /// <summary>
@@ -163,7 +166,7 @@ namespace Ddd.App.Core.Repositories
         /// <returns></returns>
         public async Task CommitAsymc()
         {
-            await _client.CommitAsymc();
+            await _dbClient.CommitAsymc();
         }
         /// <summary>
         /// Rollbacks a unit of work
@@ -171,9 +174,27 @@ namespace Ddd.App.Core.Repositories
         /// <returns></returns>
         public async Task RollbackAsync()
         {
-            await _client.RollbackAsync();
+            await _dbClient.RollbackAsync();
         }
-
+        /// <summary>
+        /// Gets an entity by an expression that we expect to only have zero to one matches for
+        /// </summary>
+        /// <param name="expression">The expression</param>
+        /// <returns></returns>
+        /// <exception cref="InvalidOperationException"></exception>
+        protected async Task<EntityType?> GetExpectedSingleAsync(Expression<Func<EntityDtoType, bool>> expression)
+        {
+            var dtos = await _dbClient.GetAsync<EntityDtoType, IdType>(expression, new Paging());
+            if (dtos == null || !dtos.Any())
+            {
+                return null;
+            }
+            if (dtos.Count() > 1)
+            {
+                throw new DbMultipleEntitiesException<EntityType>(dtos.Select(GetEntity));
+            }
+            return GetEntity(dtos.First());
+        }
         /// <summary>
         /// Clears the events on the entities
         /// </summary>

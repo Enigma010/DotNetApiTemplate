@@ -1,9 +1,12 @@
 ﻿using Api.Controllers;
+
 using Ddd.App.Commands.Config;
 using Ddd.App.Db;
 using Ddd.App.Entities;
 using Ddd.App.Services;
+
 using Microsoft.AspNetCore.Mvc;
+
 using Moq;
 
 namespace Ddd.App.Api.UnitTests.Controllers
@@ -49,7 +52,7 @@ namespace Ddd.App.Api.UnitTests.Controllers
             existingConfig.Rename(new ConfigRenameCmd() { NewName = "TestConfig2" });
             existingConfig.ClearEvents();
             _service.Setup(s => s.CreateAsync(cmd)).ThrowsAsync(
-                new DbEntityMultipleSingletonsException<Config>(existingConfig));
+                new DbMultipleEntitiesException<Config>(new List<Config>() { existingConfig }));
             // Act
             var result = await _controller.PostAsync(cmd);
             // Assert

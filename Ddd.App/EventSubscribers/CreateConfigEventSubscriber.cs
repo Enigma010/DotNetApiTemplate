@@ -1,9 +1,13 @@
-﻿using Ddd.App.Events;
+﻿using System.Diagnostics.CodeAnalysis;
+
+using Ddd.App.Events.Config;
+
 using DotNetApiEventBus;
+
+using DotNetApiLogging;
+
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using System.Diagnostics.CodeAnalysis;
-using DotNetApiLogging;
 
 namespace Ddd.App.EventSubscribers
 {

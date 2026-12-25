@@ -1,7 +1,10 @@
 ﻿using Ddd.App.Db;
 using Ddd.App.UnitOfWork;
+
 using DotNetApiLogging;
+
 using Microsoft.Extensions.Logging;
+
 using MongoDB.Driver;
 
 namespace Ddd.App.Core.Repositories
@@ -65,7 +68,7 @@ namespace Ddd.App.Core.Repositories
             try
             {
                 EntityType existingEntity = await GetAsync();
-                throw new DbEntityMultipleSingletonsException<EntityType>(existingEntity);
+                throw new DbMultipleEntitiesException<EntityType>(new List<EntityType>() { existingEntity });
             }
             catch (DbSingletonEntityNotFoundException)
             {

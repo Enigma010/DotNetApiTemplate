@@ -1,9 +1,10 @@
-﻿using Ddd.App.Commands.Config;
+﻿using System.ComponentModel.DataAnnotations;
+
+using Ddd.App.Commands.Config;
 using Ddd.App.Core;
 using Ddd.App.Events;
+using Ddd.App.Events.Config;
 using Ddd.App.Repositories.Dtos;
-using System.ComponentModel.DataAnnotations;
-using System.Threading.Channels;
 
 namespace Ddd.App.Entities
 {
